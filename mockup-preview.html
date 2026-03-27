@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design Mockup – Neues Datenblatt</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f2f2f0;
+      color: #111;
+      line-height: 1.5;
+    }
+
+    .annotation {
+      background: #1a1a1a;
+      color: #fff;
+      padding: 0.9rem 2rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .annotation-dot { width: 8px; height: 8px; border-radius: 50%; background: #E63946; display: inline-block; }
+
+    .topbar {
+      background: #111;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2.5rem;
+      height: 52px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .topbar-brand { font-weight: 700; font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: #fff; }
+    .topbar-nav { display: flex; gap: 2rem; list-style: none; }
+    .topbar-nav a { color: #888; text-decoration: none; font-size: 0.78rem; }
+    .topbar-badge { background: #E63946; color: #fff; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.3rem 0.8rem; border-radius: 3px; }
+
+    .hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 540px; }
+    .hero-left {
+      background: #111; padding: 4rem 3.5rem;
+      display: flex; flex-direction: column; justify-content: space-between;
+      position: relative; overflow: hidden;
+    }
+    .hero-left::before {
+      content: 'NX'; position: absolute; right: -0.5rem; bottom: -2rem;
+      font-size: 18rem; font-weight: 900; color: rgba(255,255,255,0.03); line-height: 1; pointer-events: none;
+    }
+    .hero-eyebrow { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #E63946; }
+    .hero-title { font-size: 5.5rem; font-weight: 900; line-height: 0.9; color: #fff; margin-top: 1rem; letter-spacing: -0.03em; }
+    .hero-subtitle { color: #666; font-size: 0.9rem; margin-top: 1.5rem; max-width: 340px; line-height: 1.6; }
+    .hero-tags { display: flex; gap: 0.5rem; margin-top: 2rem; flex-wrap: wrap; }
+    .tag { border: 1px solid #333; color: #aaa; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.3rem 0.7rem; border-radius: 3px; font-family: 'JetBrains Mono', monospace; }
+    .tag-red { border-color: #E63946; color: #E63946; }
+    .hero-big-stat { border-top: 1px solid #222; padding-top: 1.5rem; margin-top: 2rem; }
+    .hero-big-stat-value { font-size: 3rem; font-weight: 900; color: #fff; font-family: 'JetBrains Mono', monospace; line-height: 1; }
+    .hero-big-stat-label { font-size: 0.72rem; color: #555; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.4rem; }
+
+    .hero-right { background: #f7f6f2; padding: 3.5rem; display: flex; flex-direction: column; justify-content: center; gap: 2rem; }
+    .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .stat-block { border-left: 3px solid #E63946; padding-left: 1rem; }
+    .stat-block-value { font-size: 2.2rem; font-weight: 900; font-family: 'JetBrains Mono', monospace; color: #111; line-height: 1; }
+    .stat-block-label { font-size: 0.72rem; color: #888; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 0.3rem; }
+    .hero-divider { height: 1px; background: #e0deda; }
+    .compliance-row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .compliance-chip { background: #111; color: #fff; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.35rem 0.75rem; border-radius: 3px; font-family: 'JetBrains Mono', monospace; }
+
+    .product-viz { background: #fff; padding: 4rem 3.5rem; display: grid; grid-template-columns: 1fr 380px; gap: 4rem; align-items: center; border-bottom: 1px solid #e8e8e5; }
+    .product-viz-title { font-size: 2.4rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+    .product-viz-title em { color: #E63946; font-style: normal; }
+    .feature-list { list-style: none; margin-top: 2rem; display: flex; flex-direction: column; gap: 0.75rem; }
+    .feature-list li { display: flex; align-items: flex-start; gap: 0.75rem; font-size: 0.9rem; color: #444; }
+    .feature-bullet { width: 6px; height: 6px; background: #E63946; border-radius: 50%; flex-shrink: 0; margin-top: 0.45rem; }
+
+    .spec-bars { background: #fff; padding: 4rem 3.5rem; border-bottom: 1px solid #e8e8e5; }
+    .section-eyebrow { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #E63946; margin-bottom: 0.75rem; }
+    .section-title { font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 2.5rem; }
+    .bar-group { display: flex; flex-direction: column; gap: 1.25rem; max-width: 700px; }
+    .bar-meta { display: flex; justify-content: space-between; margin-bottom: 0.4rem; }
+    .bar-name { font-size: 0.8rem; font-weight: 500; color: #333; }
+    .bar-value { font-size: 0.8rem; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #111; }
+    .bar-track { height: 6px; background: #eee; border-radius: 3px; overflow: hidden; }
+    .bar-fill { height: 100%; background: #E63946; border-radius: 3px; }
+    .bar-fill-dim { background: #ccc; }
+
+    .specs-section { padding: 4rem 3.5rem; background: #f7f6f2; border-bottom: 1px solid #e0deda; }
+    .specs-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem; margin-top: 2.5rem; }
+    .spec-group-title { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: #999; padding-bottom: 0.75rem; border-bottom: 2px solid #111; margin-bottom: 1rem; }
+    .spec-item { display: flex; justify-content: space-between; align-items: baseline; padding: 0.5rem 0; border-bottom: 1px solid #e8e8e5; gap: 1rem; }
+    .spec-key { font-size: 0.78rem; color: #777; }
+    .spec-val { font-size: 0.82rem; font-weight: 600; font-family: 'JetBrains Mono', monospace; color: #111; text-align: right; }
+    .spec-val-red { color: #E63946; }
+
+    .footer-strip { background: #111; padding: 2rem 3.5rem; display: flex; justify-content: space-between; align-items: center; }
+    .footer-strip-brand { font-weight: 700; font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: #fff; }
+    .footer-strip-ref { font-size: 0.72rem; font-family: 'JetBrains Mono', monospace; color: #555; }
+
+    .section-annotation { display: inline-block; background: #E63946; color: #fff; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.2rem 0.5rem; border-radius: 2px; margin-bottom: 0.75rem; }
+
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-title { font-size: 3.5rem; }
+      .product-viz { grid-template-columns: 1fr; }
+      .specs-cols { grid-template-columns: 1fr; }
+      .topbar-nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="annotation">
+    <span class="annotation-dot"></span>
+    Design-Vorschau — Kein finales Datenblatt — Scroll zum Erkunden
+    <span class="annotation-dot"></span>
+  </div>
+
+  <nav class="topbar">
+    <div class="topbar-brand">NEXLUX</div>
+    <ul class="topbar-nav">
+      <li><a href="#">Übersicht</a></li>
+      <li><a href="#">Technische Daten</a></li>
+      <li><a href="#">Zertifizierungen</a></li>
+      <li><a href="#">Bestellung</a></li>
+    </ul>
+    <div class="topbar-badge">Notlicht</div>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-left">
+      <div>
+        <div class="hero-eyebrow">Industrie-Notleuchte · IP65 · IK10</div>
+        <h1 class="hero-title">NX&#8209;800</h1>
+        <p class="hero-subtitle">Hochleistungs-LED-Notleuchte für extreme Industrieumgebungen. LiFePO₄-Technologie, DALI-steuerbar, automatischer Selbsttest.</p>
+        <div class="hero-tags">
+          <span class="tag tag-red">IP65</span>
+          <span class="tag tag-red">IK10</span>
+          <span class="tag">LED</span>
+          <span class="tag">LiFePO₄</span>
+          <span class="tag">DALI</span>
+          <span class="tag">EN 60598-2-22</span>
+        </div>
+      </div>
+      <div class="hero-big-stat">
+        <div class="hero-big-stat-value">850 lm</div>
+        <div class="hero-big-stat-label">Nennlichtstrom</div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="stat-row">
+        <div class="stat-block"><div class="stat-block-value">3 h</div><div class="stat-block-label">Autonomiezeit</div></div>
+        <div class="stat-block"><div class="stat-block-value">−20°C</div><div class="stat-block-label">Min. Temperatur</div></div>
+        <div class="stat-block"><div class="stat-block-value">IP65</div><div class="stat-block-label">Schutzart</div></div>
+        <div class="stat-block"><div class="stat-block-value">IK10</div><div class="stat-block-label">Stoßfestigkeit</div></div>
+      </div>
+      <div class="hero-divider"></div>
+      <div>
+        <div style="font-size:0.7rem;color:#999;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.75rem;">Zertifizierungen</div>
+        <div class="compliance-row">
+          <span class="compliance-chip">EN 60598-2-22</span>
+          <span class="compliance-chip">EN 1838</span>
+          <span class="compliance-chip">CE</span>
+          <span class="compliance-chip">DALI</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="product-viz">
+    <div>
+      <div class="section-annotation">Produktdesign</div>
+      <h2 class="product-viz-title">Gehäuse aus <em>Edelstahl</em> &amp;<br>Borosilikatglas</h2>
+      <ul class="feature-list">
+        <li><span class="feature-bullet"></span>Wandmontage oder Deckenaufbau — ohne Werkzeug tauschbares Leuchtmittelmodul</li>
+        <li><span class="feature-bullet"></span>Integrierter Funktionstest-Button + LED-Status-Indikator (grün/rot)</li>
+        <li><span class="feature-bullet"></span>Kabeleinführung M20, 360° drehbar, Zugentlastung integriert</li>
+        <li><span class="feature-bullet"></span>Korrosionsbeständig — geeignet für chemische Umgebungen</li>
+      </ul>
+    </div>
+    <svg viewBox="0 0 380 260" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:380px">
+      <rect x="80" y="50" width="220" height="90" rx="8" fill="#1a1a1a" stroke="#333" stroke-width="1.5"/>
+      <line x1="80" y1="70" x2="300" y2="70" stroke="#222" stroke-width="0.5"/>
+      <line x1="80" y1="90" x2="300" y2="90" stroke="#222" stroke-width="0.5"/>
+      <line x1="80" y1="110" x2="300" y2="110" stroke="#222" stroke-width="0.5"/>
+      <rect x="100" y="120" width="180" height="18" rx="4" fill="#c8daf0" opacity="0.7" stroke="#888" stroke-width="1"/>
+      <circle cx="140" cy="129" r="5" fill="#ffecb3"/>
+      <circle cx="160" cy="129" r="5" fill="#ffecb3"/>
+      <circle cx="180" cy="129" r="5" fill="#fff8dc"/>
+      <circle cx="200" cy="129" r="5" fill="#ffecb3"/>
+      <circle cx="220" cy="129" r="5" fill="#ffecb3"/>
+      <circle cx="180" cy="129" r="12" fill="#fff" opacity="0.08"/>
+      <polygon points="100,138 80,220 300,220 280,138" fill="url(#beam)" opacity="0.15"/>
+      <defs><linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff9c4"/><stop offset="100%" stop-color="#fff9c4" stop-opacity="0"/></linearGradient></defs>
+      <circle cx="285" cy="65" r="5" fill="#22c55e"/>
+      <rect x="165" y="36" width="50" height="18" rx="4" fill="#333" stroke="#444" stroke-width="1"/>
+      <line x1="190" y1="36" x2="190" y2="50" stroke="#555" stroke-width="2"/>
+      <line x1="80" y1="240" x2="300" y2="240" stroke="#ccc" stroke-width="0.8"/>
+      <line x1="80" y1="235" x2="80" y2="245" stroke="#ccc" stroke-width="0.8"/>
+      <line x1="300" y1="235" x2="300" y2="245" stroke="#ccc" stroke-width="0.8"/>
+      <text x="190" y="256" fill="#999" font-size="10" text-anchor="middle" font-family="JetBrains Mono, monospace">340 mm</text>
+      <line x1="60" y1="50" x2="60" y2="140" stroke="#ccc" stroke-width="0.8"/>
+      <line x1="55" y1="50" x2="65" y2="50" stroke="#ccc" stroke-width="0.8"/>
+      <line x1="55" y1="140" x2="65" y2="140" stroke="#ccc" stroke-width="0.8"/>
+      <text x="52" y="100" fill="#999" font-size="10" text-anchor="middle" font-family="JetBrains Mono, monospace" transform="rotate(-90, 52, 100)">90 mm</text>
+      <line x1="285" y1="65" x2="330" y2="50" stroke="#E63946" stroke-width="0.8" stroke-dasharray="3 2"/>
+      <text x="333" y="48" fill="#E63946" font-size="9" font-family="Inter, sans-serif">Status LED</text>
+      <line x1="190" y1="138" x2="340" y2="155" stroke="#888" stroke-width="0.8" stroke-dasharray="3 2"/>
+      <text x="343" y="158" fill="#888" font-size="9" font-family="Inter, sans-serif">Borosilikatglas</text>
+      <line x1="190" y1="36" x2="335" y2="25" stroke="#888" stroke-width="0.8" stroke-dasharray="3 2"/>
+      <text x="338" y="23" fill="#888" font-size="9" font-family="Inter, sans-serif">M20 Einführung</text>
+    </svg>
+  </div>
+
+  <div class="spec-bars">
+    <div class="section-eyebrow">Lichtleistung</div>
+    <h2 class="section-title">Betrieb nach Autonomiezeit</h2>
+    <div class="bar-group">
+      <div class="bar-item"><div class="bar-meta"><span class="bar-name">Volllicht — Nennbetrieb</span><span class="bar-value">850 lm · 100%</span></div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div></div>
+      <div class="bar-item"><div class="bar-meta"><span class="bar-name">Nach 1 h</span><span class="bar-value">820 lm · 96%</span></div><div class="bar-track"><div class="bar-fill" style="width:96%"></div></div></div>
+      <div class="bar-item"><div class="bar-meta"><span class="bar-name">Nach 2 h</span><span class="bar-value">750 lm · 88%</span></div><div class="bar-track"><div class="bar-fill" style="width:88%"></div></div></div>
+      <div class="bar-item"><div class="bar-meta"><span class="bar-name">Nach 3 h (Autonomieende)</span><span class="bar-value">640 lm · 75%</span></div><div class="bar-track"><div class="bar-fill bar-fill-dim" style="width:75%"></div></div></div>
+    </div>
+  </div>
+
+  <div class="specs-section">
+    <div class="section-eyebrow">Technische Daten</div>
+    <h2 class="section-title">Spezifikationen</h2>
+    <div class="specs-cols">
+      <div>
+        <div class="spec-group-title">Optik &amp; Licht</div>
+        <div class="spec-item"><span class="spec-key">Lichtstrom</span><span class="spec-val spec-val-red">850 lm</span></div>
+        <div class="spec-item"><span class="spec-key">LED-Leistung</span><span class="spec-val">12 W</span></div>
+        <div class="spec-item"><span class="spec-key">Farbtemperatur</span><span class="spec-val">4000 K</span></div>
+        <div class="spec-item"><span class="spec-key">CRI</span><span class="spec-val">&gt;80</span></div>
+        <div class="spec-item"><span class="spec-key">EKW (1 lx)</span><span class="spec-val spec-val-red">40 m</span></div>
+      </div>
+      <div>
+        <div class="spec-group-title">Elektrisch &amp; Batterie</div>
+        <div class="spec-item"><span class="spec-key">Versorgung</span><span class="spec-val">230 V AC</span></div>
+        <div class="spec-item"><span class="spec-key">Frequenz</span><span class="spec-val">50/60 Hz</span></div>
+        <div class="spec-item"><span class="spec-key">Batterie</span><span class="spec-val spec-val-red">LiFePO₄</span></div>
+        <div class="spec-item"><span class="spec-key">Kapazität</span><span class="spec-val">6400 mAh</span></div>
+        <div class="spec-item"><span class="spec-key">Autonomie</span><span class="spec-val">3 h / 8 h</span></div>
+      </div>
+      <div>
+        <div class="spec-group-title">Gehäuse &amp; Umgebung</div>
+        <div class="spec-item"><span class="spec-key">Schutzart</span><span class="spec-val spec-val-red">IP65</span></div>
+        <div class="spec-item"><span class="spec-key">Stoßfestigkeit</span><span class="spec-val">IK10</span></div>
+        <div class="spec-item"><span class="spec-key">Temperatur</span><span class="spec-val">−20…+50°C</span></div>
+        <div class="spec-item"><span class="spec-key">Material</span><span class="spec-val">Edelstahl</span></div>
+        <div class="spec-item"><span class="spec-key">Gewicht</span><span class="spec-val">1.8 kg</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-strip">
+    <div class="footer-strip-brand">NEXLUX Sicherheitstechnik</div>
+    <div class="footer-strip-ref">DB-NX800-2026-03 · Technische Änderungen vorbehalten</div>
+  </div>
+
+</body>
+</html>
