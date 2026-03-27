@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sicherheitsbeleuchtung - Datenblatt-Katalog</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .catalog-hero {
+      text-align: center;
+      padding: 4rem 2rem;
+    }
+    .catalog-title {
+      font-size: 3rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #00d4aa, #3b82f6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+    .catalog-subtitle {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .product-link {
+      text-decoration: none;
+      color: inherit;
+    }
+    .product-card {
+      padding: 2rem;
+      border-radius: var(--radius-lg);
+      background: var(--gradient-card);
+      border: 1px solid var(--border-subtle);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .product-card:hover {
+      border-color: var(--border);
+      box-shadow: var(--shadow-glow);
+      transform: translateY(-4px);
+    }
+    .product-card::after {
+      content: '\2192';
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      font-size: 1.2rem;
+      color: var(--accent);
+      opacity: 0;
+      transform: translateX(-8px);
+      transition: all 0.3s ease;
+    }
+    .product-card:hover::after {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .card-manufacturer {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    .card-product-name {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+    .card-product-type {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+    .card-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .card-spec {
+      padding: 0.3rem 0.6rem;
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.2);
+      font-size: 0.7rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="datasheet">
+    <div class="catalog-hero">
+      <div class="product-category">Katalog 2026</div>
+      <h1 class="catalog-title">Sicherheitsbeleuchtung</h1>
+      <p class="catalog-subtitle">Moderne Datenblatter fur Notbeleuchtung, Rettungszeichenleuchten und Sicherheitssysteme</p>
+    </div>
+
+    <div class="product-grid">
+
+      <a href="datenblatt-eaton-3583.html" class="product-link">
+        <div class="product-card">
+          <div class="card-manufacturer">Eaton</div>
+          <div class="card-product-name">3583 LED CGLine+</div>
+          <div class="card-product-type">Sicherheitsleuchte, Deckeneinbau</div>
+          <div class="card-specs">
+            <span class="card-spec">385 lm</span>
+            <span class="card-spec">IP20</span>
+            <span class="card-spec">Li-Ion</span>
+            <span class="card-spec">1-8h</span>
+            <span class="card-spec">EN 1838</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="datenblatt-bnt-e-series.html" class="product-link">
+        <div class="product-card">
+          <div class="card-manufacturer">BNT NotstromTechnik</div>
+          <div class="card-product-name">E-Series</div>
+          <div class="card-product-type">LED-Einzelbatterie-Rettungszeichenleuchte</div>
+          <div class="card-specs">
+            <span class="card-spec">IP32</span>
+            <span class="card-spec">3h / 8h</span>
+            <span class="card-spec">21-36m EKW</span>
+            <span class="card-spec">DLI Bus</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="datenblatt-smartline-a300.html" class="product-link">
+        <div class="product-card">
+          <div class="card-manufacturer">Pfrommer GmbH</div>
+          <div class="card-product-name">SMARTLINE A300</div>
+          <div class="card-product-type">Rettungszeichenleuchte</div>
+          <div class="card-specs">
+            <span class="card-spec">30m EKW</span>
+            <span class="card-spec">IP40</span>
+            <span class="card-spec">1.5W / 3W</span>
+            <span class="card-spec">Alu-Druckguss</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="datenblatt-ase-enlux.html" class="product-link">
+        <div class="product-card">
+          <div class="card-manufacturer">ASE Technik GmbH</div>
+          <div class="card-product-name">ENLUX ENZ</div>
+          <div class="card-product-type">System-Rettungszeichenleuchte, Kunststoff</div>
+          <div class="card-specs">
+            <span class="card-spec">23m EKW</span>
+            <span class="card-spec">IP54</span>
+            <span class="card-spec">1W / 2W</span>
+            <span class="card-spec">IK03</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="datenblatt-inotec-snp1214.html" class="product-link">
+        <div class="product-card">
+          <div class="card-manufacturer">INOTEC Sicherheitstechnik</div>
+          <div class="card-product-name">SNP 1214.1</div>
+          <div class="card-product-type">Rettungszeichen-Scheibenleuchte, 24V</div>
+          <div class="card-specs">
+            <span class="card-spec">16m EKW</span>
+            <span class="card-spec">IP40</span>
+            <span class="card-spec">24V DC</span>
+            <span class="card-spec">1.1W</span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+
+    <div class="datasheet-footer">
+      <div class="footer-info">Sicherheitsbeleuchtung Datenblattkatalog &mdash; Alle technischen Angaben ohne Gewaehr</div>
+      <div class="footer-version">REV 2026-03</div>
+    </div>
+  </div>
+</body>
+</html>
