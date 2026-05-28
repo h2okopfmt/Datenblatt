@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Produktfoto-Studio</title>
+  <link rel="stylesheet" href="studio.css">
+</head>
+<body>
+
+<header class="studio-header">
+  <div class="brand">
+    <div class="brand-logo">PS</div>
+    <div>
+      <div class="brand-name">Produktfoto-Studio</div>
+      <div class="brand-sub">Aus Alltagsbildern wird Profi-Produktfotografie</div>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button id="btn-change-key" class="link-button" type="button">API-Key ändern</button>
+  </div>
+</header>
+
+<main class="studio">
+
+  <section class="image-grid">
+    <article class="image-card" id="input-card">
+      <header class="image-card-head">
+        <span class="image-card-label">Eingabe</span>
+        <button id="btn-clear-input" class="link-button" type="button" hidden>Bild entfernen</button>
+      </header>
+      <label for="file-input" class="dropzone" id="dropzone">
+        <input id="file-input" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+        <div class="dropzone-empty" id="dropzone-empty">
+          <div class="dropzone-icon">⤓</div>
+          <div class="dropzone-title">Bild hierher ziehen oder klicken</div>
+          <div class="dropzone-hint">PNG, JPEG oder WebP · max. 4&nbsp;MB</div>
+        </div>
+        <img id="input-preview" class="image-preview" alt="" hidden>
+      </label>
+    </article>
+
+    <article class="image-card" id="output-card">
+      <header class="image-card-head">
+        <span class="image-card-label">Ergebnis</span>
+        <div class="output-actions" hidden id="output-actions">
+          <button id="btn-download" class="link-button" type="button">Herunterladen</button>
+          <button id="btn-regenerate" class="link-button" type="button">Erneut generieren</button>
+        </div>
+      </header>
+      <div class="output-box" id="output-box">
+        <div class="output-placeholder" id="output-placeholder">
+          <div class="dropzone-icon">✨</div>
+          <div class="dropzone-title">Hier erscheint dein Produktfoto</div>
+          <div class="dropzone-hint">Bild hochladen, Einstellungen wählen, generieren</div>
+        </div>
+        <img id="output-preview" class="image-preview" alt="" hidden>
+        <div class="output-spinner" id="output-spinner" hidden>
+          <div class="spinner"></div>
+          <div class="spinner-label">Generiere Produktfoto …</div>
+        </div>
+      </div>
+      <div class="output-error" id="output-error" hidden></div>
+    </article>
+  </section>
+
+  <section class="settings-card">
+    <div class="prompt-block">
+      <div class="prompt-head">
+        <label for="prompt-text" class="block-label">Prompt</label>
+        <button id="btn-reset-prompt" class="link-button" type="button" hidden>Vorschlag zurücksetzen</button>
+      </div>
+      <textarea id="prompt-text" class="prompt-text" rows="4"
+        placeholder="Wird automatisch aus den Einstellungen unten gefüllt. Du kannst frei editieren."></textarea>
+    </div>
+
+    <div class="settings-grid">
+
+      <fieldset class="setting-group" data-setting="background">
+        <legend class="block-label">Hintergrund</legend>
+        <label class="radio"><input type="radio" name="background" value="white" checked><span>Reinweiß</span></label>
+        <label class="radio"><input type="radio" name="background" value="gray"><span>Studio-Grau</span></label>
+        <label class="radio"><input type="radio" name="background" value="transparent"><span>Transparent</span></label>
+        <label class="radio"><input type="radio" name="background" value="lifestyle"><span>Lifestyle-Szene</span></label>
+        <label class="radio"><input type="radio" name="background" value="custom"><span>Eigener Prompt</span></label>
+        <input id="background-custom" class="setting-input" type="text" placeholder="z. B. auf rauem Beton" hidden>
+      </fieldset>
+
+      <fieldset class="setting-group" data-setting="lighting">
+        <legend class="block-label">Beleuchtung &amp; Stil</legend>
+        <label class="radio"><input type="radio" name="lighting" value="softbox" checked><span>Softbox / Studio</span></label>
+        <label class="radio"><input type="radio" name="lighting" value="dramatic"><span>Dramatisch</span></label>
+        <label class="radio"><input type="radio" name="lighting" value="daylight"><span>Tageslicht</span></label>
+        <label class="radio"><input type="radio" name="lighting" value="highkey"><span>High-Key</span></label>
+        <label class="radio"><input type="radio" name="lighting" value="lowkey"><span>Low-Key</span></label>
+      </fieldset>
+
+      <fieldset class="setting-group" data-setting="angle">
+        <legend class="block-label">Kamerawinkel</legend>
+        <label class="radio"><input type="radio" name="angle" value="front" checked><span>Frontal</span></label>
+        <label class="radio"><input type="radio" name="angle" value="three-quarter"><span>3/4-Ansicht</span></label>
+        <label class="radio"><input type="radio" name="angle" value="top"><span>Top-Down</span></label>
+        <label class="radio"><input type="radio" name="angle" value="eye"><span>Eye-Level</span></label>
+        <label class="radio"><input type="radio" name="angle" value="macro"><span>Macro / Close-up</span></label>
+      </fieldset>
+
+      <fieldset class="setting-group" data-setting="aspect">
+        <legend class="block-label">Seitenverhältnis</legend>
+        <label class="radio"><input type="radio" name="aspect" value="1024x1024" checked><span>1:1 · 1024×1024</span></label>
+        <label class="radio"><input type="radio" name="aspect" value="1536x1024"><span>3:2 quer · 1536×1024</span></label>
+        <label class="radio"><input type="radio" name="aspect" value="1024x1536"><span>2:3 hoch · 1024×1536</span></label>
+      </fieldset>
+
+      <fieldset class="setting-group" data-setting="quality">
+        <legend class="block-label">Qualität</legend>
+        <label class="radio"><input type="radio" name="quality" value="low"><span>Low</span></label>
+        <label class="radio"><input type="radio" name="quality" value="medium" checked><span>Medium</span></label>
+        <label class="radio"><input type="radio" name="quality" value="high"><span>High</span></label>
+        <label class="radio"><input type="radio" name="quality" value="auto"><span>Auto</span></label>
+      </fieldset>
+
+    </div>
+
+    <div class="generate-row">
+      <div class="estimate" id="estimate">≈ $0.042 erwartet</div>
+      <button id="btn-generate" class="btn-primary" type="button" disabled>Produktfoto generieren</button>
+    </div>
+  </section>
+
+  <section class="cost-bar">
+    <div class="cost-item">
+      <span class="cost-label">Letzte Generierung</span>
+      <span class="cost-value" id="cost-last">–</span>
+    </div>
+    <div class="cost-item">
+      <span class="cost-label">Session-Total</span>
+      <span class="cost-value" id="cost-total">$0.00 (0 Bilder)</span>
+    </div>
+    <button id="btn-reset-cost" class="link-button" type="button">Zurücksetzen</button>
+  </section>
+
+</main>
+
+<dialog id="key-dialog" class="key-dialog">
+  <form method="dialog" class="key-dialog-inner" id="key-form">
+    <h2>OpenAI API-Key</h2>
+    <p>Wird nur im Browser (LocalStorage) gespeichert und direkt an die OpenAI-API geschickt.</p>
+    <input type="password" id="key-input" class="setting-input" placeholder="sk-…" autocomplete="off" required>
+    <div class="key-dialog-actions">
+      <button type="button" id="btn-key-cancel" class="link-button">Abbrechen</button>
+      <button type="submit" class="btn-primary">Speichern</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="studio.js" defer></script>
+</body>
+</html>
