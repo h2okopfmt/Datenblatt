@@ -4,7 +4,573 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Produktfoto-Studio</title>
-  <link rel="stylesheet" href="studio.css">
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ============================================
+   DESIGN-TOKENS (aus assets/style.css)
+   ============================================ */
+
+:root {
+  --primary: #0a1628;
+  --primary-light: #1a2d4a;
+  --accent: #00d4aa;
+  --accent-glow: #00ffc8;
+  --accent-secondary: #3b82f6;
+  --accent-warn: #f59e0b;
+  --accent-danger: #ef4444;
+  --surface: #0f1d32;
+  --surface-light: #162540;
+  --surface-card: #1a2d4a;
+  --text: #e2e8f0;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+  --border: rgba(0, 212, 170, 0.15);
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --gradient-accent: linear-gradient(135deg, #00d4aa, #3b82f6);
+  --gradient-surface: linear-gradient(180deg, #0f1d32 0%, #0a1628 100%);
+  --gradient-card: linear-gradient(135deg, #1a2d4a 0%, #162540 100%);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 30px rgba(0, 212, 170, 0.15);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { font-size: 16px; }
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--gradient-surface);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.brand-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  background: var(--gradient-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--primary);
+}
+
+.brand-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* ============================================
+   PRODUKTFOTO-STUDIO
+   ============================================ */
+
+.studio-header {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1.5rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.brand-sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+}
+
+.header-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.studio {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ============================================
+   BILD-GRID
+   ============================================ */
+
+.image-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.image-card {
+  background: var(--gradient-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.image-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.image-card-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.output-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.dropzone,
+.output-box {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-md);
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px dashed var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.output-box {
+  cursor: default;
+  border-style: solid;
+  border-color: var(--border-subtle);
+}
+
+.dropzone:hover,
+.dropzone.dragover {
+  border-color: var(--accent);
+  background: rgba(0, 212, 170, 0.05);
+}
+
+.dropzone-empty,
+.output-placeholder {
+  text-align: center;
+  padding: 1.5rem;
+  pointer-events: none;
+  color: var(--text-muted);
+}
+
+.dropzone-icon {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  color: var(--accent);
+}
+
+.dropzone-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.25rem;
+}
+
+.dropzone-hint {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+
+.image-preview {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background:
+    linear-gradient(45deg, rgba(255,255,255,0.03) 25%, transparent 25%) 0 0/20px 20px,
+    linear-gradient(-45deg, rgba(255,255,255,0.03) 25%, transparent 25%) 0 10px/20px 20px,
+    linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.03) 75%) 10px -10px/20px 20px,
+    linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.03) 75%) -10px 0/20px 20px;
+  animation: fade-in 0.4s ease-out;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: scale(0.98); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.output-spinner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: rgba(10, 22, 40, 0.7);
+  backdrop-filter: blur(2px);
+}
+
+.spinner {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 3px solid rgba(0, 212, 170, 0.2);
+  border-top-color: var(--accent);
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.spinner-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.output-error {
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #fecaca;
+  font-size: 0.85rem;
+}
+
+/* ============================================
+   SETTINGS-KARTE
+   ============================================ */
+
+.settings-card {
+  background: var(--gradient-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.block-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.prompt-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.prompt-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.prompt-text,
+.setting-input {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.92rem;
+  padding: 0.75rem 0.9rem;
+  resize: vertical;
+  transition: border-color 0.15s;
+}
+
+.prompt-text:focus,
+.setting-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.settings-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.setting-group {
+  border: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.setting-group legend {
+  margin-bottom: 0.4rem;
+}
+
+.radio {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: var(--radius-sm);
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: var(--text);
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.radio:hover {
+  border-color: var(--border);
+}
+
+.radio input[type="radio"] {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid var(--text-dim);
+  flex-shrink: 0;
+  position: relative;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.radio input[type="radio"]:checked {
+  border-color: var(--accent);
+}
+
+.radio input[type="radio"]:checked::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.radio:has(input:checked) {
+  border-color: var(--accent);
+  background: rgba(0, 212, 170, 0.07);
+}
+
+.setting-input {
+  margin-top: 0.3rem;
+  font-size: 0.85rem;
+  padding: 0.5rem 0.7rem;
+}
+
+/* ============================================
+   GENERATE-ZEILE
+   ============================================ */
+
+.generate-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1.25rem;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 1.25rem;
+}
+
+.estimate {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.btn-primary {
+  background: var(--gradient-accent);
+  color: var(--primary);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.2s, opacity 0.2s;
+  font-family: inherit;
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-glow);
+}
+
+.btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.link-button {
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 0.2rem 0.3rem;
+  border-radius: var(--radius-sm);
+  transition: background 0.15s;
+}
+
+.link-button:hover {
+  background: rgba(0, 212, 170, 0.08);
+}
+
+/* ============================================
+   KOSTEN-BAR
+   ============================================ */
+
+.cost-bar {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 1rem 1.25rem;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.cost-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.cost-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+}
+
+.cost-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.cost-bar .link-button {
+  margin-left: auto;
+}
+
+/* ============================================
+   API-KEY-DIALOG
+   ============================================ */
+
+.key-dialog {
+  border: none;
+  padding: 0;
+  background: transparent;
+  color: var(--text);
+}
+
+.key-dialog::backdrop {
+  background: rgba(5, 12, 24, 0.75);
+  backdrop-filter: blur(4px);
+}
+
+.key-dialog-inner {
+  background: var(--gradient-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  width: min(440px, 92vw);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: var(--shadow-lg);
+}
+
+.key-dialog-inner h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.key-dialog-inner p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.key-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 1024px) {
+  .settings-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .studio-header {
+    padding: 1rem 1.25rem;
+  }
+  .studio {
+    padding: 1.25rem;
+    gap: 1.25rem;
+  }
+  .image-grid {
+    grid-template-columns: 1fr;
+  }
+  .settings-grid {
+    grid-template-columns: 1fr;
+  }
+  .cost-bar {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .generate-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .generate-row .btn-primary {
+    width: 100%;
+  }
+}
+  </style>
 </head>
 <body>
 
@@ -153,6 +719,394 @@
   </form>
 </dialog>
 
-<script src="studio.js" defer></script>
+<script>
+// Produktfoto-Studio — vanilla JS, ruft OpenAI Images Edits API direkt vom Browser.
+
+const MODEL = "gpt-image-2";
+const ENDPOINT = "https://api.openai.com/v1/images/edits";
+const MAX_BYTES = 4 * 1024 * 1024;
+
+const LS_KEY = "studio.openai_api_key";
+const LS_SESSION = "studio.session";
+
+// Preise auf gpt-image-1-Stand (pro Bild, USD). Sobald gpt-image-2-Preise final, hier aktualisieren.
+const PRICING = {
+  "1024x1024": { low: 0.011, medium: 0.042, high: 0.167, auto: 0.042 },
+  "1536x1024": { low: 0.016, medium: 0.063, high: 0.250, auto: 0.063 },
+  "1024x1536": { low: 0.016, medium: 0.063, high: 0.250, auto: 0.063 },
+};
+
+const BACKGROUND_PROMPTS = {
+  white: "nahtloser reinweißer Studio-Hintergrund (#FFFFFF), kein Schlagschatten, sauberer Produktfreisteller",
+  gray: "neutraler hellgrauer Verlaufshintergrund, ruhiger Studio-Look",
+  transparent: "vollständig transparenter Hintergrund (Alpha-Kanal), Produkt sauber freigestellt ohne Schatten",
+  lifestyle: "atmosphärische, passende Lifestyle-Szene mit unscharfem Hintergrund, die zum Produkt passt",
+};
+
+const LIGHTING_PROMPTS = {
+  softbox: "weiches Softbox-Studiolicht von vorne-oben, sanfte Schatten, ausgewogene Kontraste",
+  dramatic: "dramatisches Seitenlicht mit weichen Schatten und sanftem Rim-Light für Tiefe",
+  daylight: "natürliches Tageslicht, leicht warm, klare Lichtstimmung wie an einem hellen Tag am Fenster",
+  highkey: "High-Key Beleuchtung, sehr hell, fast schattenfrei, luftig und sauber",
+  lowkey: "Low-Key Beleuchtung, tiefe Schatten, kontrastreich, edler Look",
+};
+
+const ANGLE_PROMPTS = {
+  front: "frontale Ansicht direkt auf das Produkt, leichte Augenhöhe",
+  "three-quarter": "Drei-Viertel-Ansicht leicht von oben, etwa 35°, zeigt zwei Seiten des Produkts",
+  top: "Top-Down-Aufnahme direkt von oben (Flatlay)",
+  eye: "Eye-Level, exakt auf Produkthöhe, neutrale Perspektive",
+  macro: "Macro-Close-up, sehr nah am Produkt, betont feine Details und Materialität",
+};
+
+// === State ===
+const state = {
+  file: null,
+  fileDataUrl: null,
+  promptDirty: false,
+  lastResultBlobUrl: null,
+  isGenerating: false,
+};
+
+// === Init ===
+document.addEventListener("DOMContentLoaded", () => {
+  bindUi();
+  loadSession();
+  updateSuggestedPrompt();
+  updateEstimate();
+
+  if (!getKey()) {
+    openKeyDialog();
+  }
+});
+
+// === DOM-Refs ===
+const $ = (id) => document.getElementById(id);
+
+function bindUi() {
+  // Datei-Input + Drag&Drop
+  const dropzone = $("dropzone");
+  const fileInput = $("file-input");
+  fileInput.addEventListener("change", (e) => handleFiles(e.target.files));
+  dropzone.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.classList.add("dragover"); });
+  dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+  dropzone.addEventListener("drop", (e) => {
+    e.preventDefault();
+    dropzone.classList.remove("dragover");
+    handleFiles(e.dataTransfer.files);
+  });
+
+  $("btn-clear-input").addEventListener("click", (e) => { e.preventDefault(); clearInput(); });
+
+  // Settings reagieren
+  document.querySelectorAll('input[type="radio"]').forEach((el) => {
+    el.addEventListener("change", () => {
+      if (el.name === "background") {
+        $("background-custom").hidden = el.value !== "custom";
+      }
+      updateSuggestedPrompt();
+      updateEstimate();
+    });
+  });
+  $("background-custom").addEventListener("input", () => updateSuggestedPrompt());
+
+  // Prompt-Editing markiert dirty
+  $("prompt-text").addEventListener("input", () => {
+    state.promptDirty = true;
+    $("btn-reset-prompt").hidden = false;
+  });
+  $("btn-reset-prompt").addEventListener("click", () => {
+    state.promptDirty = false;
+    $("btn-reset-prompt").hidden = true;
+    updateSuggestedPrompt();
+  });
+
+  // Buttons
+  $("btn-generate").addEventListener("click", generate);
+  $("btn-regenerate").addEventListener("click", generate);
+  $("btn-download").addEventListener("click", downloadResult);
+  $("btn-reset-cost").addEventListener("click", resetSession);
+  $("btn-change-key").addEventListener("click", () => openKeyDialog());
+
+  // Key-Dialog
+  $("key-form").addEventListener("submit", (e) => {
+    const v = $("key-input").value.trim();
+    if (v) setKey(v);
+  });
+  $("btn-key-cancel").addEventListener("click", () => $("key-dialog").close());
+}
+
+// === Datei-Handling ===
+
+function handleFiles(files) {
+  if (!files || files.length === 0) return;
+  const f = files[0];
+  if (!/^image\/(png|jpeg|webp)$/.test(f.type)) {
+    showError("Bitte ein PNG, JPEG oder WebP wählen.");
+    return;
+  }
+  if (f.size > MAX_BYTES) {
+    showError(`Bild ist zu groß (${(f.size / 1024 / 1024).toFixed(1)} MB). Maximum: 4 MB.`);
+    return;
+  }
+  state.file = f;
+  const reader = new FileReader();
+  reader.onload = () => {
+    state.fileDataUrl = reader.result;
+    const img = $("input-preview");
+    img.src = reader.result;
+    img.hidden = false;
+    $("dropzone-empty").hidden = true;
+    $("btn-clear-input").hidden = false;
+    clearError();
+    refreshGenerateButton();
+  };
+  reader.readAsDataURL(f);
+}
+
+function clearInput() {
+  state.file = null;
+  state.fileDataUrl = null;
+  $("file-input").value = "";
+  $("input-preview").hidden = true;
+  $("input-preview").src = "";
+  $("dropzone-empty").hidden = false;
+  $("btn-clear-input").hidden = true;
+  refreshGenerateButton();
+}
+
+// === Prompt ===
+
+function selectedValue(name) {
+  const el = document.querySelector(`input[name="${name}"]:checked`);
+  return el ? el.value : null;
+}
+
+function buildSuggestedPrompt() {
+  const bg = selectedValue("background");
+  const li = selectedValue("lighting");
+  const an = selectedValue("angle");
+
+  let bgText;
+  if (bg === "custom") {
+    const v = $("background-custom").value.trim();
+    bgText = v || "passender, klar definierter Hintergrund";
+  } else {
+    bgText = BACKGROUND_PROMPTS[bg];
+  }
+
+  return [
+    "Erstelle ein professionelles Produktfoto des abgebildeten Objekts.",
+    `Hintergrund: ${bgText}.`,
+    `Beleuchtung: ${LIGHTING_PROMPTS[li]}.`,
+    `Perspektive: ${ANGLE_PROMPTS[an]}.`,
+    "Stil: gestochen scharf, hochauflösend, kommerziell, fotorealistisch.",
+    "Identität, Form, Farbe und Proportionen des Objekts unverändert lassen.",
+  ].join(" ");
+}
+
+function updateSuggestedPrompt() {
+  if (state.promptDirty) return;
+  $("prompt-text").value = buildSuggestedPrompt();
+}
+
+// === Kosten ===
+
+function currentEstimate() {
+  const size = selectedValue("aspect");
+  const quality = selectedValue("quality");
+  return PRICING[size][quality];
+}
+
+function fmtUsd(n) {
+  return `$${n.toFixed(3).replace(/0+$/, "").replace(/\.$/, ".00")}`;
+}
+
+function updateEstimate() {
+  $("estimate").textContent = `≈ ${fmtUsd(currentEstimate())} erwartet`;
+}
+
+function loadSession() {
+  let s = { total: 0, count: 0, lastCost: null, lastLabel: null };
+  try {
+    const raw = localStorage.getItem(LS_SESSION);
+    if (raw) s = { ...s, ...JSON.parse(raw) };
+  } catch (_) {}
+  renderSession(s);
+}
+
+function persistSession(s) {
+  localStorage.setItem(LS_SESSION, JSON.stringify(s));
+  renderSession(s);
+}
+
+function readSession() {
+  try {
+    const raw = localStorage.getItem(LS_SESSION);
+    if (raw) return JSON.parse(raw);
+  } catch (_) {}
+  return { total: 0, count: 0, lastCost: null, lastLabel: null };
+}
+
+function renderSession(s) {
+  $("cost-last").textContent = s.lastCost != null
+    ? `${fmtUsd(s.lastCost)} · ${s.lastLabel}`
+    : "–";
+  $("cost-total").textContent = `${fmtUsd(s.total)} (${s.count} ${s.count === 1 ? "Bild" : "Bilder"})`;
+}
+
+function recordCost(cost, label) {
+  const s = readSession();
+  s.total += cost;
+  s.count += 1;
+  s.lastCost = cost;
+  s.lastLabel = label;
+  persistSession(s);
+}
+
+function resetSession() {
+  const empty = { total: 0, count: 0, lastCost: null, lastLabel: null };
+  persistSession(empty);
+}
+
+// === API-Key ===
+
+function getKey() {
+  return localStorage.getItem(LS_KEY);
+}
+
+function setKey(v) {
+  localStorage.setItem(LS_KEY, v);
+  $("key-dialog").close();
+  refreshGenerateButton();
+}
+
+function openKeyDialog() {
+  $("key-input").value = getKey() || "";
+  const d = $("key-dialog");
+  if (typeof d.showModal === "function") {
+    d.showModal();
+  } else {
+    const v = prompt("OpenAI API-Key:");
+    if (v) setKey(v);
+  }
+}
+
+// === Fehler ===
+
+function showError(msg) {
+  const el = $("output-error");
+  el.textContent = msg;
+  el.hidden = false;
+}
+
+function clearError() {
+  $("output-error").hidden = true;
+}
+
+// === Generieren ===
+
+function refreshGenerateButton() {
+  $("btn-generate").disabled = !state.file || state.isGenerating;
+}
+
+async function generate() {
+  if (!state.file) {
+    showError("Bitte zuerst ein Bild hochladen.");
+    return;
+  }
+  const key = getKey();
+  if (!key) {
+    openKeyDialog();
+    return;
+  }
+
+  clearError();
+  state.isGenerating = true;
+  refreshGenerateButton();
+  $("output-spinner").hidden = false;
+  $("output-placeholder").hidden = true;
+  $("output-preview").hidden = true;
+  $("output-actions").hidden = true;
+
+  const prompt = $("prompt-text").value.trim();
+  const size = selectedValue("aspect");
+  const quality = selectedValue("quality");
+
+  const form = new FormData();
+  form.append("model", MODEL);
+  form.append("image", state.file);
+  form.append("prompt", prompt);
+  form.append("size", size);
+  form.append("quality", quality);
+  form.append("n", "1");
+
+  try {
+    const res = await fetch(ENDPOINT, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}` },
+      body: form,
+    });
+
+    if (!res.ok) {
+      let detail = `HTTP ${res.status}`;
+      try {
+        const j = await res.json();
+        if (j?.error?.message) detail = j.error.message;
+      } catch (_) {}
+      if (res.status === 401) {
+        showError(`API-Key ungültig oder abgelehnt. ${detail}`);
+        openKeyDialog();
+      } else {
+        showError(detail);
+      }
+      return;
+    }
+
+    const json = await res.json();
+    const b64 = json?.data?.[0]?.b64_json;
+    if (!b64) {
+      showError("Antwort enthielt kein Bild.");
+      return;
+    }
+
+    const blob = b64ToBlob(b64, "image/png");
+    if (state.lastResultBlobUrl) URL.revokeObjectURL(state.lastResultBlobUrl);
+    state.lastResultBlobUrl = URL.createObjectURL(blob);
+
+    const img = $("output-preview");
+    img.src = state.lastResultBlobUrl;
+    img.hidden = false;
+    $("output-actions").hidden = false;
+
+    const cost = PRICING[size][quality];
+    recordCost(cost, `${quality} · ${size}`);
+  } catch (err) {
+    showError(`Netzwerkfehler: ${err.message}`);
+  } finally {
+    state.isGenerating = false;
+    $("output-spinner").hidden = true;
+    refreshGenerateButton();
+  }
+}
+
+function b64ToBlob(b64, mime) {
+  const bin = atob(b64);
+  const len = bin.length;
+  const bytes = new Uint8Array(len);
+  for (let i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+  return new Blob([bytes], { type: mime });
+}
+
+function downloadResult() {
+  if (!state.lastResultBlobUrl) return;
+  const a = document.createElement("a");
+  a.href = state.lastResultBlobUrl;
+  a.download = `produktfoto-${Date.now()}.png`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+</script>
 </body>
 </html>
